@@ -25,7 +25,7 @@ O formulário envia para uma planilha do Google e para contato@hospedaris.com.br
 1. Crie uma planilha, abra Extensões > Apps Script e cole o conteúdo de `apps-script/Code.gs`.
 2. Implantar > Nova implantação > App da Web. Executar como: **Eu**. Acesso: **Qualquer pessoa**. Copie a URL que termina em `/exec`.
 3. No `index.html`, localize `var ENDPOINT='';` (final do arquivo) e cole a URL entre as aspas.
-4. Publique e faça um envio de teste. Sem o ENDPOINT, o botão apenas monta uma mensagem para o visitante copiar.
+4. Publique e faça um envio de teste. Sem o ENDPOINT, o pedido vai pelo FormSubmit, que só entrega depois que o link de ativação enviado para contato@hospedaris.com.br for confirmado.
 
 ## Antes de divulgar
 - WhatsApp corporativo: hoje aparece "em breve" na seção de contato. Quando ativar, trocar por link `https://wa.me/55DDDNUMERO`.

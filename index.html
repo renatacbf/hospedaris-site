@@ -539,7 +539,7 @@ form details.mais summary::after{font-size:1.4rem;right:4px}
     </div>
     <div class="faq">
       <details><summary>Como recebo o orçamento?</summary><p>Depois do agendamento ou da avaliação gratuita, a equipe apresenta o orçamento do pacote indicado para o seu imóvel, com tudo detalhado por escrito, antes de qualquer contrato.</p></details>
-      <details><summary>Existe prazo mínimo de contrato?</summary><p>O contrato é semestral, com renovação automática. Depois do primeiro semestre, você pode cancelar com 30 dias de aviso.</p></details>
+      <details><summary>Existe prazo mínimo de contrato?</summary><p>As condições do contrato, como prazo e aviso para cancelamento, dependem do pacote escolhido e do seu imóvel. Você recebe tudo por escrito na proposta e lê com calma antes de assinar.</p></details>
       <details><summary>Como acompanho os resultados?</summary><p>Você recebe um relatório mensal com reservas, receitas, despesas e o repasse. Tire dúvidas a qualquer momento com a nossa equipe.</p></details>
       <details><summary>Como funcionam o check-in e o check-out?</summary><p>Podem ser presenciais ou remotos, conforme o perfil do imóvel e a sua preferência.</p></details>
       <details><summary>Como o imóvel é protegido?</summary><p>Trabalhamos apenas com plataformas sérias, que oferecem respaldo ao anfitrião, como o Airbnb. Além disso, fazemos a triagem dos hóspedes, orientamos sobre as regras da casa e do condomínio e mantemos o imóvel em dia com vistorias e manutenção preventiva. Explicamos cada proteção na avaliação.</p></details>
@@ -672,13 +672,27 @@ form details.mais summary::after{font-size:1.4rem;right:4px}
     if(WHATSAPP)h+='<p><a class="btn btn-ghost" href="'+waLink()+'">Falar agora no WhatsApp</a></p>';
     el.innerHTML=h;
   }
-  var FALHA='Não conseguimos enviar agora. Tente de novo ou escreva para contato@hospedaris.com.br.';
+  // Se o envio falhar, o pedido não se perde: o visitante pode mandar os mesmos dados pelo próprio e-mail.
+  function falha(el,data){
+    var linhas=Object.keys(ROTULOS).filter(function(k){return data[k]&&k!=='origem'&&k!=='consent'}).map(function(k){return ROTULOS[k]+': '+data[k]});
+    var a=document.createElement('a');
+    a.href='mailto:contato@hospedaris.com.br?subject='+encodeURIComponent('Pedido de avaliação: '+data.nome)+'&body='+encodeURIComponent('Olá! Quero uma avaliação gratuita do meu imóvel.\r\n\r\n'+linhas.join('\r\n'));
+    a.textContent='envie o pedido pelo seu e-mail';a.style.color='inherit';
+    a.addEventListener('click',function(){track('lead_email_fallback',{origem:data.origem})});
+    el.textContent='Não conseguimos enviar agora. Tente de novo ou ';
+    el.appendChild(a);
+    el.appendChild(document.createTextNode(' (contato@hospedaris.com.br). Seus dados já vão preenchidos.'));
+    track('lead_error',{origem:data.origem});
+  }
   function send(data,ok,fail){
     var all=Object.assign({},data,ctx);
     if(ENDPOINT){
       var d=new URLSearchParams();
       Object.keys(all).forEach(function(k){d.append(k,all[k]||'')});
-      fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d}).then(ok,fail);
+      fetch(ENDPOINT,{method:'POST',body:d})
+        .then(function(r){return r.text()})
+        .then(function(t){t.trim()==='ok'?ok():fail();})
+        .catch(fail);
       return;
     }
     var body={_subject:'Novo pedido de avaliação: '+(all.nome||'')+' ('+(all.cidade||'')+')',_captcha:'false',_template:'table'};
@@ -711,9 +725,10 @@ form details.mais summary::after{font-size:1.4rem;right:4px}
     ok.textContent='';
     b.disabled=true;b.textContent='Enviando...';
     track('lead_submit',{origem:'hero',cidade:c.value});
-    send({nome:n.value.trim(),tel:t.value,cidade:c.value,origem:'hero',consent:'aviso na tela'},
+    var dados={nome:n.value.trim(),tel:t.value,cidade:c.value,origem:'hero',consent:'aviso na tela'};
+    send(dados,
       function(){each(mini.querySelectorAll('.mini-t,.mini-row,.micro,#m-go'),function(x){x.hidden=true});sucesso(ok);},
-      function(){b.disabled=false;b.textContent='Quero minha avaliação gratuita';ok.textContent=FALHA;});
+      function(){b.disabled=false;b.textContent='Quero minha avaliação gratuita';falha(ok,dados);});
   });
 
   // Formulário completo
@@ -727,12 +742,13 @@ form details.mais summary::after{font-size:1.4rem;right:4px}
     ferr.textContent='';
     go.disabled=true;go.textContent='Enviando...';
     track('lead_submit',{origem:'formulario',pacote:f.pacote.value,cidade:f.cidade.value});
-    send({nome:f.nome.value.trim(),tel:f.tel.value,mail:f.mail.value.trim(),cidade:f.cidade.value,bairro:f.bairro.value.trim(),situ:f.situ.value,msg:f.msg.value.trim(),pacote:f.pacote.value,origem:'formulario',consent:'sim'},
+    var dados={nome:f.nome.value.trim(),tel:f.tel.value,mail:f.mail.value.trim(),cidade:f.cidade.value,bairro:f.bairro.value.trim(),situ:f.situ.value,msg:f.msg.value.trim(),pacote:f.pacote.value,origem:'formulario',consent:'sim'};
+    send(dados,
       function(){
         each(f.querySelectorAll('.field,.row,details,.chk,.errmsg,.pack-nota,#go,.priv'),function(x){x.hidden=true});
         sucesso(sent);sent.classList.add('on');sent.scrollIntoView({behavior:'smooth',block:'nearest'});
       },
-      function(){go.disabled=false;go.textContent='Enviar pedido';ferr.textContent=FALHA;});
+      function(){go.disabled=false;go.textContent='Enviar pedido';falha(ferr,dados);});
   });
 
   // Botões de pacote e rastreio de cliques
