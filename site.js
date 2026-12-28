@@ -1,8 +1,9 @@
 (function(){
   // CONFIGURAÇÃO
-  var ENDPOINT='';   // URL do Google Apps Script (termina em /exec): grava na planilha e avisa por e-mail.
+  // Cada pedido vira uma resposta no formulário "Pedidos do site", na conta contato@hospedaris.com.br.
+  var FORMULARIO='https://docs.google.com/forms/d/e/1FAIpQLSeBvOalUo3yj56nFM0CMeFTiKkIZ7tK8VgH4NnLOyWjMTeLxw/formResponse';
+  var CAMPOS={nome:1931340515,tel:430015408,cidade:233277962,bairro:1731211365,situ:1073781865,pacote:258662840,mail:398654704,msg:377999156,origem:586430671,consent:1648533780};
   var WHATSAPP='';   // WhatsApp corporativo só com números, com DDI e DDD. Ex.: 5547999999999
-  var EMAIL_URL='https://formsubmit.co/ajax/contato@hospedaris.com.br'; // usado enquanto ENDPOINT estiver vazio
   // Fotos reais, até 3, em pé (4:5). Ex.: ['fotos/itapema.jpg','Vista da Meia Praia ao amanhecer','Meia Praia, Itapema']
   // Ordem: arquivo, descrição para leitor de tela, legenda. Vazio: a área de fotos não aparece no site.
   var FOTOS=[];
@@ -86,7 +87,7 @@
   // Formulário
   var q=new URLSearchParams(location.search);
   var ctx={utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',pagina:location.pathname.slice(0,120),referrer:(document.referrer||'').slice(0,200)};
-  var ROTULOS={nome:'Nome',tel:'WhatsApp',cidade:'Cidade',bairro:'Bairro/condomínio',situ:'Situação do imóvel',pacote:'Pacote de interesse',mail:'E-mail',msg:'Observações',origem:'Origem do pedido',utm_source:'utm_source',utm_medium:'utm_medium',utm_campaign:'utm_campaign',pagina:'Página',consent:'Autorização'};
+  var ROTULOS={nome:'Nome',tel:'WhatsApp',cidade:'Cidade',bairro:'Bairro/condomínio',situ:'Situação do imóvel',pacote:'Pacote de interesse',mail:'E-mail',msg:'Observações',origem:'Origem do pedido',consent:'Autorização'};
   var f=$('f'),go=$('go'),sent=$('sent'),ferr=$('ferr');
   function digits(v){return String(v||'').replace(/\D/g,'')}
   f.tel.addEventListener('input',function(){
@@ -99,40 +100,36 @@
     var w=$('wa');w.href=waLink();w.hidden=false;w.addEventListener('click',function(){track('whatsapp_click')});
     var a=document.createElement('a');a.href=waLink();a.textContent='Falar no WhatsApp';$('wa-contato').appendChild(a);$('wa-contato').hidden=false;
   }
-  function sucesso(){
+  function sucesso(data){
     f.hidden=true;sent.hidden=false;
     sent.innerHTML=PREVIA?'<h3>Esta é uma prévia</h3><p>O formulário está funcionando, mas nenhum pedido foi enviado.</p>'
-      :'<h3>Pedido enviado</h3><p>Nossa equipe entra em contato pelo WhatsApp para agendar a sua avaliação gratuita.</p>';
+      :'<h3>Pedido enviado</h3><p>Nossa equipe entra em contato pelo WhatsApp para agendar a sua avaliação gratuita.</p><p id="copia">Se quiser garantir, </p>';
+    if(!PREVIA){$('copia').appendChild(porEmail(data,'envie também pelo seu e-mail'));$('copia').appendChild(document.createTextNode('.'))}
     sent.focus({preventScroll:true});sent.scrollIntoView({block:'nearest'});
   }
-  // Se o envio falhar, o pedido não se perde: o visitante pode mandar os mesmos dados pelo próprio e-mail.
-  function falha(data){
+  // O visitante pode mandar os mesmos dados pelo próprio e-mail, então o pedido não se perde se o envio falhar.
+  function porEmail(data,texto){
     var linhas=Object.keys(ROTULOS).filter(function(k){return data[k]&&k!=='origem'&&k!=='consent'}).map(function(k){return ROTULOS[k]+': '+data[k]});
     var a=document.createElement('a');
     a.href='mailto:contato@hospedaris.com.br?subject='+encodeURIComponent('Pedido de avaliação: '+data.nome)+'&body='+encodeURIComponent('Olá! Quero uma avaliação gratuita do meu imóvel.\r\n\r\n'+linhas.join('\r\n'));
-    a.textContent='envie o pedido pelo seu e-mail';
+    a.textContent=texto;
     a.addEventListener('click',function(){track('lead_email_fallback',{origem:data.origem})});
+    return a;
+  }
+  function falha(data){
     ferr.textContent='Não conseguimos enviar agora. Tente de novo ou ';
-    ferr.appendChild(a);
+    ferr.appendChild(porEmail(data,'envie o pedido pelo seu e-mail'));
     ferr.appendChild(document.createTextNode(' (contato@hospedaris.com.br). Seus dados já vão preenchidos.'));
     track('lead_error',{origem:data.origem});
   }
   function send(data,ok,fail){
     if(PREVIA){setTimeout(ok,400);return}
-    var all=Object.assign({},data,ctx);
-    if(ENDPOINT){
-      var d=new URLSearchParams();
-      Object.keys(all).forEach(function(k){d.append(k,all[k]||'')});
-      fetch(ENDPOINT,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){t.trim()==='ok'?ok():fail()}).catch(fail);
-      return;
-    }
-    var body={_subject:'Novo pedido de avaliação: '+(all.nome||'')+' ('+(all.cidade||'')+')',_captcha:'false',_template:'table'};
-    if(all.mail)body._replyto=all.mail;
-    Object.keys(ROTULOS).forEach(function(k){if(all[k])body[ROTULOS[k]]=all[k]});
-    fetch(EMAIL_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json()})
-      .then(function(j){(j&&(j.success===true||j.success==='true'))?ok():fail()})
-      .catch(fail);
+    var utm=[ctx.utm_source,ctx.utm_medium,ctx.utm_campaign].filter(Boolean).join(' / ');
+    var origem=[data.origem,utm&&'campanha: '+utm,'página: '+ctx.pagina,ctx.referrer&&'veio de: '+ctx.referrer].filter(Boolean).join('\n');
+    var corpo=new URLSearchParams();
+    Object.keys(CAMPOS).forEach(function(k){corpo.set('entry.'+CAMPOS[k],(k==='origem'?origem:data[k])||'')});
+    // O Google não deixa ler a resposta: só dá para saber se o envio saiu do navegador.
+    fetch(FORMULARIO,{method:'POST',mode:'no-cors',body:corpo,keepalive:true}).then(ok,fail);
   }
   f.addEventListener('submit',function(e){
     e.preventDefault();
@@ -145,7 +142,7 @@
     ferr.textContent='';go.disabled=true;go.textContent='Enviando...';
     track('lead_submit',{origem:'formulario',pacote:f.pacote.value,cidade:f.cidade.value});
     var dados={nome:f.nome.value.trim(),tel:f.tel.value,mail:f.mail.value.trim(),cidade:f.cidade.value,bairro:f.bairro.value.trim(),situ:f.situ.value,msg:f.msg.value.trim(),pacote:f.pacote.value,origem:'formulario',consent:'sim'};
-    send(dados,sucesso,function(){go.disabled=false;go.textContent='Enviar pedido';falha(dados)});
+    send(dados,function(){sucesso(dados)},function(){go.disabled=false;go.textContent='Enviar pedido';falha(dados)});
   });
   todos('[data-pack]',function(el){el.addEventListener('click',function(){
     var p=el.getAttribute('data-pack');f.pacote.value=p;

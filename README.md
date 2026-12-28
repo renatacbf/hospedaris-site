@@ -9,7 +9,6 @@ Site de página única da Hospedaris (gestão profissional de hospedagem por tem
 - `compartilhar.jpg`: imagem que aparece ao compartilhar o link (1200×630)
 - `cena.js`: cena 3D da primeira tela (WebGL, sem bibliotecas); sem WebGL, aparece um fundo em degradê
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
-- `apps-script/Code.gs`: código que recebe o formulário, grava na planilha e avisa por e-mail
 
 ## Publicar no GitHub Pages
 1. Crie um repositório (ex.: `hospedaris-site`) e envie estes arquivos na raiz.
@@ -25,13 +24,10 @@ Site de página única da Hospedaris (gestão profissional de hospedagem por tem
 Se o domínio já tem e-mail configurado (contato@hospedaris.com.br), não apague os registros MX e TXT existentes.
 
 ## Formulário de avaliação
-O formulário envia para uma planilha do Google e para contato@hospedaris.com.br.
-1. Crie uma planilha, abra Extensões > Apps Script e cole o conteúdo de `apps-script/Code.gs`.
-2. Implantar > Nova implantação > App da Web. Executar como: **Eu**. Acesso: **Qualquer pessoa**. Copie a URL que termina em `/exec`.
-3. No `site.js`, localize `var ENDPOINT='';` (início do arquivo) e cole a URL entre as aspas.
-4. Publique e faça um envio de teste. Sem o ENDPOINT, o pedido vai pelo FormSubmit, que só entrega depois que o link de ativação enviado para contato@hospedaris.com.br for confirmado.
-
-Fora de `hospedaris.com.br` (prévia ou teste local), o formulário não envia nada e avisa que é uma prévia.
+O `site.js` envia cada pedido direto para o Google Forms "Pedidos do site", na conta contato@hospedaris.com.br. As respostas vão para a planilha "Pedidos do site (respostas)", e o Google avisa por e-mail.
+- O endereço e o código de cada pergunta ficam em `FORMULARIO` e `CAMPOS`, no início do `site.js`. Apagar e recriar uma pergunta muda o código dela.
+- Nenhuma pergunta pode ser obrigatória no Google Forms: quem confere os campos é o site, e o Google recusaria o pedido sem avisar.
+- Fora do domínio oficial, o formulário não envia nada.
 
 ## Antes de divulgar
 - WhatsApp corporativo: ainda não aparece no site. Quando ativar, preencher `WHATSAPP` no início do `site.js`.
