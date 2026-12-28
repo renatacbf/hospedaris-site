@@ -8,6 +8,7 @@ Site de página única da Hospedaris (gestão profissional de hospedagem por tem
 - `site.js`: régua do dia, serviços adicionais e formulário
 - `compartilhar.jpg`: imagem que aparece ao compartilhar o link (1200×630)
 - `cena.js`: cena 3D da primeira tela (WebGL, sem bibliotecas); sem WebGL, aparece um fundo em degradê
+- `pedido/index.html`: lista de pedido da geladeira abastecida, para hóspedes. Fica fora do menu, do sitemap e dos buscadores (`noindex`)
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
 ## Publicar no GitHub Pages
@@ -28,6 +29,9 @@ O `site.js` envia cada pedido direto para o Google Forms "Pedidos do site", na c
 - O endereço e o código de cada pergunta ficam em `FORMULARIO` e `CAMPOS`, no início do `site.js`. Apagar e recriar uma pergunta muda o código dela.
 - Nenhuma pergunta pode ser obrigatória no Google Forms: quem confere os campos é o site, e o Google recusaria o pedido sem avisar.
 - Fora do domínio oficial, o formulário não envia nada.
+
+## Pedido de geladeira abastecida
+A página `pedido/` envia cada pedido para o Google Forms "Pedidos do concierge", na conta contato@hospedaris.com.br. Valem as mesmas regras do formulário de avaliação. Produtos e preços ficam em `DADOS`, no próprio arquivo.
 
 ## Antes de divulgar
 - WhatsApp corporativo: ainda não aparece no site. Quando ativar, preencher `WHATSAPP` no início do `site.js`.
