@@ -6,7 +6,11 @@
   var WHATSAPP='';   // WhatsApp corporativo só com números, com DDI e DDD. Ex.: 5547999999999
   // Fotos reais, até 3, em pé (4:5). Ex.: ['fotos/itapema.jpg','Vista da Meia Praia ao amanhecer','Meia Praia, Itapema']
   // Ordem: arquivo, descrição para leitor de tela, legenda. Vazio: a área de fotos não aparece no site.
-  var FOTOS=[];
+  var FOTOS=[
+    ['fotos/itapema.jpg','Praia de Itapema ao entardecer, com os prédios da orla refletidos na areia molhada','Praia em Itapema. Foto: Leandro Bezerra, Pexels.'],
+    ['fotos/quarto.jpg','Cama com lençóis e toalhas brancas em um quarto claro','Enxoval branco. Imagem ilustrativa: Max Vakhtbovych, Pexels.'],
+    ['fotos/preparo.jpg','Mãos ajeitando um travesseiro branco na cama','Preparo do quarto. Imagem ilustrativa: cottonbro studio, Pexels.']
+  ];
   // Fora do domínio oficial (prévia ou teste local), nenhum pedido é enviado.
   var PREVIA=!/(^|\.)hospedaris\.com\.br$/.test(location.hostname);
 
