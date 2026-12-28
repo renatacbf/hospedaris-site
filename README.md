@@ -3,7 +3,10 @@
 Site de página única da Hospedaris (gestão profissional de hospedagem por temporada). HTML, CSS e JavaScript puros, sem build. Fontes (Instrument Serif e DM Sans) carregadas do Google Fonts.
 
 ## Arquivos
-- `index.html`: o site inteiro (estilo e script embutidos)
+- `index.html`: conteúdo da página
+- `site.css`: estilo
+- `site.js`: régua do dia, serviços adicionais e formulário
+- `cena.js`: cena 3D da primeira tela (WebGL, sem bibliotecas); sem WebGL, aparece um fundo em degradê
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 - `apps-script/Code.gs`: código que recebe o formulário, grava na planilha e avisa por e-mail
 
@@ -24,11 +27,13 @@ Se o domínio já tem e-mail configurado (contato@hospedaris.com.br), não apagu
 O formulário envia para uma planilha do Google e para contato@hospedaris.com.br.
 1. Crie uma planilha, abra Extensões > Apps Script e cole o conteúdo de `apps-script/Code.gs`.
 2. Implantar > Nova implantação > App da Web. Executar como: **Eu**. Acesso: **Qualquer pessoa**. Copie a URL que termina em `/exec`.
-3. No `index.html`, localize `var ENDPOINT='';` (final do arquivo) e cole a URL entre as aspas.
+3. No `site.js`, localize `var ENDPOINT='';` (início do arquivo) e cole a URL entre as aspas.
 4. Publique e faça um envio de teste. Sem o ENDPOINT, o pedido vai pelo FormSubmit, que só entrega depois que o link de ativação enviado para contato@hospedaris.com.br for confirmado.
 
+Fora de `hospedaris.com.br` (prévia ou teste local), o formulário não envia nada e avisa que é uma prévia.
+
 ## Antes de divulgar
-- WhatsApp corporativo: hoje aparece "em breve" na seção de contato. Quando ativar, trocar por link `https://wa.me/55DDDNUMERO`.
+- WhatsApp corporativo: ainda não aparece no site. Quando ativar, preencher `WHATSAPP` no início do `site.js`.
 - Política de privacidade (LGPD) e termos: escrever e linkar no rodapé.
 - Imagem de compartilhamento (`og:image`) e fotos reais dos imóveis e das cidades: ainda não existem.
 - Valores e condições comerciais não aparecem no site, por decisão: são apresentados na avaliação.
