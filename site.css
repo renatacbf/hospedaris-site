@@ -12,7 +12,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--areia);color:var(--petroleo);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.012em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.9rem,6.1vw,5.6rem);line-height:.98}
+h1{font-size:clamp(2.6rem,5.1vw,4.9rem);line-height:1}
 h2{font-size:clamp(2.3rem,4.8vw,4.1rem)}
 h3{font-size:clamp(1.6rem,2.2vw,2rem)}
 p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
@@ -46,9 +46,9 @@ svg{display:block}
 .sem-cena #cena{display:none}
 .mare::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent 58%,rgba(10,44,52,.88) 84%,var(--fundo)),linear-gradient(90deg,rgba(10,44,52,.82),rgba(10,44,52,.5) 36%,transparent 58%)}
 .mare .fala{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 28px}
-.mare h1{max-width:9.6em}
+.mare h1{max-width:9.4em}
 .mare .fala p{font-size:1.18rem;line-height:1.5;max-width:33em;margin:24px 0 32px}
-@media(min-width:861px) and (max-width:1200px){.mare .fala p{max-width:25em}.turno .diz p{max-width:36ch}}
+@media(min-width:861px) and (max-width:1200px){.mare .fala p{max-width:25em}}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 .acoes a:not(.bt){font-weight:700;padding:10px 0}
 
@@ -56,6 +56,7 @@ svg{display:block}
 .turno .diz{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:baseline;min-height:3.4em}
 .turno .diz h2{font-size:clamp(1.7rem,2.6vw,2.4rem)}
 .turno .diz p{max-width:46ch}
+@media(min-width:861px) and (max-width:1200px){.turno .diz p{max-width:36ch}}
 .regua{position:relative;height:74px;margin-top:6px}
 .regua svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .regua path{fill:none;stroke:rgba(244,236,221,.42);stroke-width:2;vector-effect:non-scaling-stroke}
@@ -141,7 +142,31 @@ summary::after{transform:rotate(90deg)}[open]>summary::after{transform:none}
 .lugares li h3{font-size:clamp(3rem,6.6vw,5.8rem);line-height:.95}
 .lugares li p{margin-top:8px}
 .lugares .nova h3{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.1}
-.lugares .quem p{margin-top:22px;font-size:1.1rem;max-width:50ch}
+.lugares .cab{order:-1;margin:0}
+.fotos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fotos div{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--concha)}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .vaga{display:grid;place-content:center;text-align:center;padding:24px;border:2px dashed var(--mar)}
+.fotos figcaption{margin-top:12px}
+.fotos .vaga b{font:400 1.7rem/1.1 var(--serif)}
+@media(max-width:700px){.fotos{grid-template-columns:minmax(0,1fr)}.fotos figure{max-width:340px}}
+
+/* quem cuida e modelo de relatório */
+.quem{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.quem .abre{margin:20px 0 32px;font-size:1.12rem;max-width:50ch}
+.quem dl{margin:0;display:grid;gap:18px}.quem dt{font:400 1.45rem/1.2 var(--serif)}.quem dd{margin:4px 0 0;max-width:52ch}
+.rel{background:var(--concha);border-radius:999px 999px 0 0;padding:clamp(110px,13vw,190px) clamp(20px,3.4vw,52px) 26px}
+.folha{background:#fffaf0;border-radius:10px;padding:clamp(20px,2.4vw,32px);box-shadow:0 24px 50px -18px rgba(10,44,52,.6)}
+.topo-rel{display:flex;align-items:center;margin-bottom:20px}
+.topo-rel .logo{font-size:1.5rem;gap:6px}.topo-rel .logo svg{width:26px;height:26px}
+.topo-rel b{background:var(--concha);border-radius:999px;padding:4px 14px;font-size:.92rem}
+.folha table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.95rem}
+.folha caption{text-align:left;font-weight:700;padding-bottom:4px}
+.folha th{text-align:left;font-weight:400}.folha td:last-child{text-align:right;white-space:nowrap}
+.folha th,.folha td{padding:8px 0;border-top:1px solid rgba(15,61,71,.18)}
+.folha .tot>*{font-weight:700;border-top:2px solid var(--petroleo)}
+.rel figcaption{color:var(--petroleo);opacity:1;font-weight:500;text-align:center;margin-top:18px}
+@media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}.rel{border-radius:260px 260px 0 0;padding-top:120px;max-width:560px}}
 @media(max-width:860px){.lugares{grid-template-columns:1fr}}
 
 /* dúvidas */

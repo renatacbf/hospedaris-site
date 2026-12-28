@@ -3,6 +3,9 @@
   var ENDPOINT='';   // URL do Google Apps Script (termina em /exec): grava na planilha e avisa por e-mail.
   var WHATSAPP='';   // WhatsApp corporativo só com números, com DDI e DDD. Ex.: 5547999999999
   var EMAIL_URL='https://formsubmit.co/ajax/contato@hospedaris.com.br'; // usado enquanto ENDPOINT estiver vazio
+  // Fotos reais, até 3, em pé (4:5). Ex.: ['fotos/itapema.jpg','Vista da Meia Praia ao amanhecer','Meia Praia, Itapema']
+  // Ordem: arquivo, descrição para leitor de tela, legenda. Vazio: a área de fotos não aparece no site.
+  var FOTOS=[];
   // Fora do domínio oficial (prévia ou teste local), nenhum pedido é enviado.
   var PREVIA=!/(^|\.)hospedaris\.com\.br$/.test(location.hostname);
 
@@ -59,6 +62,18 @@
   })});
   todos('#quarto [data-x]',function(g){g.addEventListener('click',function(){document.querySelector('#extras details[data-x="'+g.getAttribute('data-x')+'"]').open=true})});
   acende('enxoval');
+
+  // Fotos: na prévia, sem arquivos, mostra os lugares reservados
+  (function(){
+    var vagas=[['Itapema ou Porto Belo','Praia, orla ou bairro'],['Enxoval e quarto pronto','Cama feita, toalhas, detalhes'],['Equipe em ação','Mãos preparando o imóvel, sem mostrar rosto']];
+    if(!FOTOS.length&&!PREVIA)return;
+    (FOTOS.length?FOTOS:vagas).slice(0,3).forEach(function(x){
+      var fig=document.createElement('figure'),d=document.createElement('div'),c=document.createElement('figcaption');
+      if(FOTOS.length){var i=document.createElement('img');i.src=x[0];i.alt=x[1];i.loading='lazy';d.appendChild(i);c.textContent=x[2]}
+      else{d.className='vaga';var b=document.createElement('b');b.textContent=x[0];d.appendChild(b);c.textContent=x[1]+'. Lugar reservado: só aparece nesta prévia.'}
+      fig.appendChild(d);fig.appendChild(c);$('fotos').appendChild(fig)});
+    $('fotos').hidden=false;
+  })();
 
   // Topo e barra fixa
   var topo=$('topo'),barra=$('barra'),vis={inicio:true};

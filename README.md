@@ -6,6 +6,7 @@ Site de página única da Hospedaris (gestão profissional de hospedagem por tem
 - `index.html`: conteúdo da página
 - `site.css`: estilo
 - `site.js`: régua do dia, serviços adicionais e formulário
+- `compartilhar.jpg`: imagem que aparece ao compartilhar o link (1200×630)
 - `cena.js`: cena 3D da primeira tela (WebGL, sem bibliotecas); sem WebGL, aparece um fundo em degradê
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 - `apps-script/Code.gs`: código que recebe o formulário, grava na planilha e avisa por e-mail
@@ -35,5 +36,5 @@ Fora de `hospedaris.com.br` (prévia ou teste local), o formulário não envia n
 ## Antes de divulgar
 - WhatsApp corporativo: ainda não aparece no site. Quando ativar, preencher `WHATSAPP` no início do `site.js`.
 - Política de privacidade (LGPD) e termos: escrever e linkar no rodapé.
-- Imagem de compartilhamento (`og:image`) e fotos reais dos imóveis e das cidades: ainda não existem.
+- Fotos reais: colocar os arquivos em `fotos/` e preencher `FOTOS` no início do `site.js`. Sem fotos, a área fica oculta.
 - Valores e condições comerciais não aparecem no site, por decisão: são apresentados na avaliação.
