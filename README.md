@@ -34,3 +34,9 @@ O `site.js` envia cada pedido direto para o Google Forms "Pedidos do site", na c
 - Política de privacidade (LGPD) e termos: escrever e linkar no rodapé.
 - Fotos reais: colocar os arquivos em `fotos/` e preencher `FOTOS` no início do `site.js`. Sem fotos, a área fica oculta.
 - Valores e condições comerciais não aparecem no site, por decisão: são apresentados na avaliação.
+
+## Fotos
+As três fotos em `fotos/` são do Pexels, com licença gratuita. Só a primeira é de Itapema. As outras são ilustrativas e devem manter essa identificação até serem trocadas por fotos próprias.
+- `itapema.jpg`: https://www.pexels.com/pt-br/foto/19826114/
+- `quarto.jpg`: https://www.pexels.com/pt-br/foto/7746950/
+- `preparo.jpg`: https://www.pexels.com/pt-br/foto/4153161/
